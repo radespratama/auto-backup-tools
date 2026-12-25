@@ -1,0 +1,14 @@
+# Template systemd timer — memicu client-backup@%i.service setiap jam 00:00 waktu server.
+# Persistent=true memastikan backup yang terlewat saat server sempat mati tetap dijalankan
+# begitu server menyala kembali.
+
+[Unit]
+Description=Daily 00:00 database backup timer (%i)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+Unit=client-backup@%i.service
+
+[Install]
+WantedBy=timers.target

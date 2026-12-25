@@ -1,0 +1,38 @@
+# Template systemd service (mode oneshot) — dipicu oleh client-backup@.timer.
+# Keunggulan: 0 MB RAM di luar jam backup, log otomatis rapi di journalctl.
+#
+# Cara pakai:
+#   1. Salin env ke /etc/client-backup/<instance>.env (chmod 600)
+#   2. Validasi:
+#        client-backup check -env-file /etc/client-backup/<instance>.env
+#   3. Aktifkan timer harian jam 00:00 waktu server:
+#        sudo systemctl enable --now client-backup@<instance>.timer
+#   4. Jalankan manual kapan saja:
+#        sudo systemctl start client-backup@<instance>.service
+#   5. Lihat log:
+#        journalctl -u client-backup@<instance>.service -n 100 --no-pager
+
+[Unit]
+Description=client-backup database backup (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=backup
+Group=backup
+# Memuat .env via flag -env-file (bukan EnvironmentFile=) menjaga agar secret tetap di
+# memori Go dan tidak masuk /proc/<pid>/environ atau diwariskan ke pg_dump/mysqldump.
+ExecStart=/usr/local/bin/client-backup run -plain -env-file /etc/client-backup/%i.env
+TimeoutStartSec=2100s
+RuntimeDirectory=client-backup
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+LockPersonality=true
+# Jika kamu mengatur BACKUP_WORK_DIR di luar /tmp, tambahkan:
+# ReadWritePaths=/var/lib/client-backup-tmp

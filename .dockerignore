@@ -1,0 +1,22 @@
+# Exclude local secrets, git metadata, build outputs, and backup artifacts from Docker build context.
+.git
+.gitignore
+bin/
+client-backup
+*.exe
+*.out
+
+.env
+.env.*
+*.env
+*.key
+*.pem
+
+*.sql
+*.sql.gz
+*.sql.gz.age
+*.dump
+*.dump.age
+*.tar.gz
+*.age
+tmp/

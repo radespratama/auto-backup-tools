@@ -1,0 +1,29 @@
+# Contoh menjalankan client-backup dalam mode daemon (scheduler cron bawaan)
+# menggunakan Docker atau Podman.
+# Pastikan file .env sudah dibuat dari .env.example / configs/*.env.example.
+services:
+  client-backup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: client-backup:latest
+    env_file: .env
+    environment:
+      # Ikuti zona waktu server host (ubah sesuai kebutuhan, mis. Asia/Jakarta)
+      TZ: ${BACKUP_TIMEZONE:-Asia/Jakarta}
+      BACKUP_LOCK_DIR: /run/client-backup
+    # Gunakan network_mode: host hanya jika DB berjalan di localhost host.
+    # Jika DB ada di Docker network terpisah, ganti dengan "networks:" ke network DB tersebut.
+    network_mode: host
+    restart: always
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+      - /run/client-backup:rw,noexec,nosuid,size=16m,uid=1000,gid=1000,mode=0700
+    mem_limit: 512m
+    memswap_limit: 512m
+    command: ["daemon"]

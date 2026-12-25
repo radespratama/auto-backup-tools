@@ -1,0 +1,24 @@
+# Binaries & build outputs
+/bin/
+/client-backup
+*.exe
+*.out
+
+# Environment files with real credentials (keep *.example templates)
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+!configs/*.env.example
+
+# Backup artifacts, encryption keys, & temp files
+*.sql
+*.sql.gz
+*.sql.gz.age
+*.dump
+*.dump.age
+*.tar.gz
+*.age
+*.key
+/tmp/

@@ -1,0 +1,31 @@
+# Alternatif systemd service (mode daemon dengan scheduler cron bawaan Go).
+# Gunakan ini jika kamu ingin mengatur jadwal langsung dari BACKUP_SCHEDULE di file .env
+# tanpa memakai systemd timer.
+
+[Unit]
+Description=client-backup daemon scheduler (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=backup
+Group=backup
+ExecStart=/usr/local/bin/client-backup daemon -env-file /etc/client-backup/%i.env
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=120s
+RuntimeDirectory=client-backup
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+LockPersonality=true
+# Jika kamu mengatur BACKUP_WORK_DIR di luar /tmp, tambahkan:
+# ReadWritePaths=/var/lib/client-backup-tmp
+
+[Install]
+WantedBy=multi-user.target
