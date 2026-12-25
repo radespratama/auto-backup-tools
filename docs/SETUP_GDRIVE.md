@@ -37,7 +37,7 @@ This guide walks through setting up credentials for `BACKUP_STORAGE_MODE=gdrive`
 Copy the Google Drive config template:
 
 ```bash
-cp configs/gdrive.env.example .env
+cp configs/.env.gdrive.example .env
 chmod 600 .env
 ```
 

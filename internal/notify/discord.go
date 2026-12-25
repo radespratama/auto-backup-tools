@@ -245,11 +245,11 @@ func pickSuccessVibe(r SuccessReport, now time.Time) string {
 		return "File backup-nya lumayan montok nih, tapi tetap meluncur mulus sampai tujuan tanpa drama."
 	}
 	if r.Duration > 0 && r.Duration < 5*time.Second {
-		return "Sat-set banget! Belum sempat nyeruput kopi, backup database sudah rapi tersimpan di awan."
+		return "Sat-set banget! Belum sempat nyeruput kopi, backup database sudah rapi tersimpan di cloud."
 	}
 
 	lines := []string{
-		"Database udah aman mendarat di awan. Tidur makin nyenyak, klien makin tenang.",
+		"Database udah aman mendarat di cloud. Tidur makin nyenyak, klien makin tenang.",
 		"Snapshot hari ini terkunci rapi. Satu langkah lebih jauh dari tragedi lembur dadakan.",
 		"Misi pengamanan data sukses. Server tetap adem, arsip tersimpan manis.",
 		"Backup beres tanpa drama! Data aman, mental developer pun aman.",
@@ -268,7 +268,7 @@ func pickFailureVibe(stage string) string {
 	case "upload":
 		return "Dump udah jadi padahal, tapi pas mau dikirim ke storage malah gagal mendarat. Cek jaringan, token OAuth/R2, atau kuota storage."
 	default:
-		return "Backup hari ini kepleset di tengah jalan. Tarik napas, seduh kopi, lalu intip error di bawah."
+		return "Backup hari ini kepleset di tengah jalan. Tarik napas, seduh kopi, lalu intip error di bawah ini."
 	}
 }
 

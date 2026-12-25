@@ -28,11 +28,11 @@ Cloudflare R2 is the safest option when you deploy `client-backup` across multip
 
 ## 3. Configure `.env`
 
-Copy the template:
+Copy the template to `.env` in the repo root (when you run `sudo ./scripts/install.sh --instance mtc-prod`, the installer duplicates `.env` into `/etc/client-backup/mtc-prod.env` automatically):
 
 ```bash
-cp configs/s3-r2.env.example /etc/client-backup/mtc-prod.env
-chmod 600 /etc/client-backup/mtc-prod.env
+cp configs/.env.s3.example .env
+chmod 600 .env
 ```
 
 Fill in the S3 section:

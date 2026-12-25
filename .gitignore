@@ -4,13 +4,11 @@
 *.exe
 *.out
 
-# Environment files with real credentials (keep *.example templates)
+# Environment files with real credentials (keep configs/.env.*.example templates)
 .env
 .env.*
 *.env
-!.env.example
-!*.env.example
-!configs/*.env.example
+!configs/.env.*.example
 
 # Backup artifacts, encryption keys, & temp files
 *.sql

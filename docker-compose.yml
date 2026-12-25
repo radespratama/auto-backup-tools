@@ -1,6 +1,5 @@
-# Contoh menjalankan client-backup dalam mode daemon (scheduler cron bawaan)
-# menggunakan Docker atau Podman.
-# Pastikan file .env sudah dibuat dari .env.example / configs/*.env.example.
+# Example Docker / Podman Compose setup running client-backup in daemon mode.
+# Copy configs/.env.s3.example or configs/.env.gdrive.example to .env first.
 services:
   client-backup:
     build:

@@ -30,14 +30,14 @@ Daily backups run once a day (plus the occasional manual run). Adding Redis woul
 go build -trimpath -o bin/client-backup ./cmd/client-backup
 ```
 
-2. Copy the `.env` template for your storage mode:
+2. Copy a template from `configs/` to `.env` for your storage mode:
 
 ```bash
 # Cloudflare R2 / S3 (recommended for per-client VPS setups)
-cp configs/s3-r2.env.example .env
+cp configs/.env.s3.example .env
 
 # Or Google Drive (OAuth 2.0)
-cp configs/gdrive.env.example .env
+cp configs/.env.gdrive.example .env
 
 chmod 600 .env
 ```
@@ -80,18 +80,13 @@ When `-env-file` is omitted, the tool looks for `.env` in the current working di
 
 ### 1. Systemd timer (recommended, 0 MB idle RAM)
 
-The installer builds the binary to `/usr/local/bin/client-backup`, installs the unit templates in `/etc/systemd/system/`, and creates `/etc/client-backup/`:
+Fill in `.env` in the repo root first (from `configs/.env.s3.example` or `configs/.env.gdrive.example`), then run one command:
 
 ```bash
-sudo ./scripts/install.sh --instance mtc-prod --mode s3 --no-enable
+sudo ./scripts/install.sh --instance mtc-prod
 ```
 
-Edit `/etc/client-backup/mtc-prod.env`, check the configuration, and enable the daily 00:00 timer:
-
-```bash
-sudo client-backup check -env-file /etc/client-backup/mtc-prod.env
-sudo systemctl enable --now client-backup@mtc-prod.timer
-```
+The installer builds `/usr/local/bin/client-backup`, installs the systemd templates in `/etc/systemd/system/`, duplicates your local `.env` into `/etc/client-backup/mtc-prod.env` with `chmod 600`, runs `client-backup check`, and enables the daily 00:00 timer. If you update your local `.env` later and want to re-sync it, pass `--force-env`.
 
 Check the next scheduled run and inspect logs:
 
@@ -106,14 +101,26 @@ Trigger a manual backup at any time outside the 00:00 schedule:
 sudo systemctl start client-backup@mtc-prod.service
 ```
 
-To back up multiple projects on the same VPS, create another env file (such as `/etc/client-backup/client-b.env`) and run `sudo systemctl enable --now client-backup@client-b.timer`.
+To back up another project on the same VPS, prepare its env file and pass `--env-file`:
+
+```bash
+sudo ./scripts/install.sh --instance client-b --env-file /path/to/client-b.env
+```
+
+To remove a single instance or uninstall everything cleanly:
+
+```bash
+sudo ./scripts/uninstall.sh --instance mtc-prod
+# Or remove the binary, systemd templates, and /etc/client-backup:
+sudo ./scripts/uninstall.sh --all
+```
 
 ### 2. Docker / Podman (daemon mode)
 
 If the client project already runs on Docker or Podman and you want backups in a container:
 
 ```bash
-cp configs/s3-r2.env.example .env
+cp configs/.env.s3.example .env
 # Edit .env
 docker compose up -d --build
 ```
@@ -122,7 +129,7 @@ The image bundles `postgresql17-client`, `mariadb-client`, and `tzdata`.
 
 ## Configuration reference
 
-Every variable is documented with comments in [.env.example](.env.example). Here is the summary by section.
+Every variable is documented with comments in [configs/.env.s3.example](configs/.env.s3.example) and [configs/.env.gdrive.example](configs/.env.gdrive.example). Here is the summary by section.
 
 ### General
 

@@ -32,9 +32,9 @@ internal/
   notify/                   Discord webhook client (TCP4-first dialer, 429 backoff, alert cooldown)
   tui/                      Bubble Tea interactive views for dashboard, run, check, auth, and test-notify
   cli/                      Subcommands: tui, run, daemon, check, auth, keygen, test-notify
-configs/                    Separate .env templates for gdrive and s3 modes
+configs/                    .env.gdrive.example and .env.s3.example configuration templates
 systemd/                    Hardened oneshot + 00:00 timer units and daemon unit
-scripts/                    Installer script for /usr/local/bin and /etc/client-backup
+scripts/                    install.sh and uninstall.sh scripts for /usr/local/bin and /etc/client-backup
 ```
 
 ## Adding a new backup source (for example, Silo or object storage)
